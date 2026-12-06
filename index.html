@@ -47,17 +47,19 @@
       overflow: hidden;
     }
 
-    /* State awal elemen animasi Motion / Fallback */
-    .motion-item {
+    /* Efek Animasi Scroll Reveal (CSS + IntersectionObserver) */
+    .reveal {
       opacity: 0;
-      transform: translateY(32px) scale(0.98);
+      transform: translateY(36px);
       will-change: opacity, transform;
     }
-    .motion-fallback-visible {
-      opacity: 1 !important;
-      transform: translateY(0) scale(1) !important;
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    .reveal-active {
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Kursor Efek Mengetik */
@@ -78,9 +80,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .motion-item {
+      .reveal {
         opacity: 1;
         transform: none;
+      }
+      .reveal-active {
+        transition: none !important;
       }
       .typing-cursor {
         display: none;
@@ -90,7 +95,7 @@
 </head>
 <body class="font-sans antialiased bg-[#060b16] text-slate-100 overflow-x-hidden selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Garis Scroll Progress (Motion Scroll-Linked) -->
+  <!-- Garis Scroll Progress -->
   <div id="scrollProgressBar" class="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 origin-left z-50 pointer-events-none" style="transform: scaleX(0);" aria-hidden="true"></div>
 
   <!-- Latar Cahaya Ambien & Partikel Jaringan Interaktif -->
@@ -155,7 +160,7 @@
     <section id="beranda" data-spy-section class="pt-12 pb-16 sm:pt-20 sm:pb-24 scroll-mt-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        <div class="lg:col-span-7 order-2 lg:order-1 space-y-6 motion-item" data-motion-delay="0">
+        <div class="lg:col-span-7 order-2 lg:order-1 space-y-6 reveal reveal-active" data-reveal-delay="0">
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-400/20 backdrop-blur-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>Tangerang &amp; Purwakarta</span>
@@ -200,27 +205,25 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center">
-          <div id="heroPhotoParallax" class="motion-item" data-motion-delay="140">
-            <div class="relative group">
-              <div class="absolute -inset-2 rounded-[2.2rem] bg-gradient-to-tr from-sky-500/35 via-cyan-400/20 to-blue-600/35 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center reveal reveal-active" data-reveal-delay="140" style="transition-delay: 140ms;">
+          <div class="relative group">
+            <div class="absolute -inset-2 rounded-[2.2rem] bg-gradient-to-tr from-sky-500/35 via-cyan-400/20 to-blue-600/35 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-              <div class="relative p-1.5 rounded-[2rem] bg-gradient-to-br from-sky-400 via-cyan-400 to-blue-600 shadow-2xl shadow-sky-950/60">
-                <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-[1.7rem] overflow-hidden bg-[#0b1120] flex items-center justify-center">
-                  <img id="profilePhotoImg" src="https://akmalsuandi.github.io/portofolio/WhatsApp%20Image%202026-12-06%20at%2015.22.12.jpeg" alt="Foto Profil Ridwan Akmal Suandi" class="w-full h-full object-cover object-top">
+            <div class="relative p-1.5 rounded-[2rem] bg-gradient-to-br from-sky-400 via-cyan-400 to-blue-600 shadow-2xl shadow-sky-950/60">
+              <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-[1.7rem] overflow-hidden bg-[#0b1120] flex items-center justify-center">
+                <img id="profilePhotoImg" src="https://akmalsuandi.github.io/portofolio/WhatsApp%20Image%202026-12-06%20at%2015.22.12.jpeg" alt="Foto Profil Ridwan Akmal Suandi" class="w-full h-full object-cover object-top">
 
-                  <div id="profilePhotoPlaceholder" class="hidden flex-col items-center justify-center text-center p-6 select-none">
-                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/20 border border-sky-400/30 flex items-center justify-center mb-3">
-                      <span class="text-3xl font-extrabold tracking-wider bg-gradient-to-r from-sky-300 to-cyan-200 bg-clip-text text-transparent">RAS</span>
-                    </div>
-                    <p class="text-xs font-semibold text-slate-300">Ridwan Akmal Suandi</p>
+                <div id="profilePhotoPlaceholder" class="hidden flex-col items-center justify-center text-center p-6 select-none">
+                  <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/20 border border-sky-400/30 flex items-center justify-center mb-3">
+                    <span class="text-3xl font-extrabold tracking-wider bg-gradient-to-r from-sky-300 to-cyan-200 bg-clip-text text-transparent">RAS</span>
                   </div>
+                  <p class="text-xs font-semibold text-slate-300">Ridwan Akmal Suandi</p>
                 </div>
+              </div>
 
-                <div class="absolute -bottom-3 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0f172a] border border-white/[0.12] shadow-lg">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span class="text-[11px] font-semibold text-slate-200">Aktif • S1 MKB UPI</span>
-                </div>
+              <div class="absolute -bottom-3 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0f172a] border border-white/[0.12] shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="text-[11px] font-semibold text-slate-200">Aktif • S1 MKB UPI</span>
               </div>
             </div>
           </div>
@@ -232,7 +235,7 @@
     <!-- 2. TENTANG SAYA -->
     <section id="tentang" data-spy-section class="py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-7 rounded-2xl p-6 sm:p-8 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] flex flex-col justify-between gap-5 motion-item" data-motion-delay="0">
+        <div class="lg:col-span-7 rounded-2xl p-6 sm:p-8 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] flex flex-col justify-between gap-5 reveal reveal-active" data-reveal-delay="0">
           <div class="space-y-3">
             <p class="text-xs font-bold uppercase tracking-widest text-sky-400">Tentang Saya</p>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Menggabungkan Software, Data &amp; Mekatronika</h2>
@@ -248,28 +251,28 @@
         </div>
 
         <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-          <a href="#proyek" data-nav-link="#proyek" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 transition-all flex flex-col justify-between motion-item" data-motion-delay="70">
+          <a href="#proyek" data-nav-link="#proyek" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 transition-all flex flex-col justify-between reveal reveal-active" data-reveal-delay="80" style="transition-delay: 80ms;">
             <span class="text-xs font-semibold text-slate-400">Proyek Pilihan</span>
             <div class="mt-4">
               <p class="text-3xl font-extrabold text-sky-400 group-hover:translate-x-0.5 transition-transform">8</p>
               <p class="text-xs text-slate-400 mt-1">Software, IoT &amp; Data</p>
             </div>
           </a>
-          <a href="#sertifikat" data-nav-link="#sertifikat" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-cyan-400/40 transition-all flex flex-col justify-between motion-item" data-motion-delay="140">
+          <a href="#sertifikat" data-nav-link="#sertifikat" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-cyan-400/40 transition-all flex flex-col justify-between reveal reveal-active" data-reveal-delay="160" style="transition-delay: 160ms;">
             <span class="text-xs font-semibold text-slate-400">Sertifikat Resmi</span>
             <div class="mt-4">
               <p class="text-3xl font-extrabold text-cyan-400 group-hover:translate-x-0.5 transition-transform">9</p>
               <p class="text-xs text-slate-400 mt-1">AI, Coding &amp; Seminar</p>
             </div>
           </a>
-          <a href="#keahlian" data-nav-link="#keahlian" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 transition-all flex flex-col justify-between motion-item" data-motion-delay="210">
+          <a href="#keahlian" data-nav-link="#keahlian" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 transition-all flex flex-col justify-between reveal reveal-active" data-reveal-delay="240" style="transition-delay: 240ms;">
             <span class="text-xs font-semibold text-slate-400">Domain Keahlian</span>
             <div class="mt-4">
               <p class="text-3xl font-extrabold text-blue-400 group-hover:translate-x-0.5 transition-transform">3</p>
               <p class="text-xs text-slate-400 mt-1">Dev, Hardware &amp; Data</p>
             </div>
           </a>
-          <a href="#pengalaman" data-nav-link="#pengalaman" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-emerald-400/40 transition-all flex flex-col justify-between motion-item" data-motion-delay="280">
+          <a href="#pengalaman" data-nav-link="#pengalaman" class="group rounded-2xl p-5 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-emerald-400/40 transition-all flex flex-col justify-between reveal reveal-active" data-reveal-delay="320" style="transition-delay: 320ms;">
             <span class="text-xs font-semibold text-slate-400">Rekam Jejak</span>
             <div class="mt-4">
               <p class="text-3xl font-extrabold text-emerald-400 group-hover:translate-x-0.5 transition-transform">4</p>
@@ -282,7 +285,7 @@
 
     <!-- 3. KEAHLIAN TEKNIS -->
     <section id="keahlian" data-spy-section class="py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 motion-item" data-motion-delay="0">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal reveal-active" data-reveal-delay="0">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">Kompetensi</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Keahlian Teknis</h2>
@@ -296,7 +299,7 @@
 
     <!-- 4. PROYEK PORTOFOLIO -->
     <section id="proyek" data-spy-section class="py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 motion-item" data-motion-delay="0">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal reveal-active" data-reveal-delay="0">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">Karya Pilihan</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Proyek Portofolio</h2>
@@ -305,13 +308,13 @@
           Saring berdasarkan bidang untuk menelusuri proyek perangkat lunak, IoT, robotika, hingga riset produk &amp; data.
         </p>
       </div>
-      <div id="projectFilters" class="flex flex-wrap gap-2 mb-8 motion-item" data-motion-delay="70"></div>
+      <div id="projectFilters" class="flex flex-wrap gap-2 mb-8 reveal reveal-active" data-reveal-delay="80" style="transition-delay: 80ms;"></div>
       <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- 5. PENGALAMAN, ORGANISASI & KOMPETISI -->
     <section id="pengalaman" data-spy-section class="py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 motion-item" data-motion-delay="0">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal reveal-active" data-reveal-delay="0">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">Perjalanan</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Pengalaman, Organisasi &amp; Kompetisi</h2>
@@ -325,7 +328,7 @@
 
     <!-- 6. SERTIFIKAT & PENGHARGAAN -->
     <section id="sertifikat" data-spy-section class="py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 motion-item" data-motion-delay="0">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal reveal-active" data-reveal-delay="0">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">Kredensial</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Sertifikat &amp; Penghargaan</h2>
@@ -334,13 +337,13 @@
           Klik kartu sertifikat mana saja untuk langsung membuka tampilan dokumen sertifikat aslinya.
         </p>
       </div>
-      <div id="certificateFilters" class="flex flex-wrap gap-2 mb-8 motion-item" data-motion-delay="70"></div>
+      <div id="certificateFilters" class="flex flex-wrap gap-2 mb-8 reveal reveal-active" data-reveal-delay="80" style="transition-delay: 80ms;"></div>
       <div id="certificateGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- 7. KONTAK -->
     <section id="kontak" data-spy-section class="py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-16">
-      <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#0f172a]/90 via-[#0b1120]/90 to-[#0c1a30]/90 backdrop-blur-sm border border-white/[0.08] motion-item" data-motion-delay="0">
+      <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#0f172a]/90 via-[#0b1120]/90 to-[#0c1a30]/90 backdrop-blur-sm border border-white/[0.08] reveal reveal-active" data-reveal-delay="0">
         <div class="max-w-2xl mb-8 space-y-2">
           <p class="text-xs font-bold uppercase tracking-widest text-sky-400">Hubungi Saya</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Mari Terhubung &amp; Berkolaborasi</h2>
@@ -398,7 +401,7 @@
 
   <!-- MODAL LIGHTBOX SERTIFIKAT -->
   <div id="certModal" class="fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-[#060b16]/90 backdrop-blur-md hidden" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-    <div id="certModalCard" class="w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl overflow-hidden bg-[#0b1120] border border-white/[0.12] shadow-2xl">
+    <div class="w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl overflow-hidden bg-[#0b1120] border border-white/[0.12] shadow-2xl">
       <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-[#0f172a] border-b border-white/[0.08] shrink-0">
         <div class="min-w-0">
           <h3 id="certModalTitle" class="text-sm sm:text-base font-bold text-white truncate"></h3>
@@ -695,9 +698,9 @@
     let isCertZoomed = false;
     let toastTimer = null;
     let lenisInstance = null;
-    let motionLib = null;
-    let fallbackObserver = null;
+    let revealObserver = null;
     let updateScrollSpyFn = null;
+    let updateProgressBarFn = null;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -716,6 +719,7 @@
 
       lenisInstance.on('scroll', () => {
         if (updateScrollSpyFn) updateScrollSpyFn();
+        if (updateProgressBarFn) updateProgressBarFn();
       });
 
       function raf(time) {
@@ -734,157 +738,21 @@
     }
 
     /* =========================================================================
-       2. ENGINE MOTION (SPRING REVEAL, SCROLL PROGRESS & PARALLAX) + FALLBACK
+       2. SCROLL PROGRESS BAR (SINKRON DENGAN LENIS)
        ========================================================================= */
-    function initFallbackScrollProgress() {
+    function initScrollProgressBar() {
       const bar = document.getElementById('scrollProgressBar');
       if (!bar) return;
-      const updateBar = () => {
+
+      updateProgressBarFn = () => {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
         const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
         bar.style.transform = `scaleX(${progress})`;
       };
-      window.addEventListener('scroll', updateBar, { passive: true });
-      if (lenisInstance) lenisInstance.on('scroll', updateBar);
-      updateBar();
-    }
 
-    function revealElementWithMotion(el) {
-      if (!el || el.dataset.motionDone === '1') return;
-      el.dataset.motionDone = '1';
-
-      if (prefersReducedMotion) {
-        el.classList.remove('motion-item');
-        return;
-      }
-
-      const delaySec = (parseInt(el.dataset.motionDelay || '0', 10)) / 1000;
-
-      if (motionLib && typeof motionLib.animate === 'function') {
-        try {
-          const controls = motionLib.animate(
-            el,
-            { opacity: [0, 1], y: [32, 0], scale: [0.98, 1] },
-            {
-              duration: 0.72,
-              delay: delaySec,
-              ease: [0.22, 1, 0.36, 1],
-            }
-          );
-          Promise.resolve(controls).then(() => {
-            el.classList.remove('motion-item');
-            el.style.opacity = '';
-            el.style.transform = '';
-          }).catch(() => {
-            el.classList.remove('motion-item');
-            el.style.opacity = '';
-            el.style.transform = '';
-          });
-          return;
-        } catch (err) {
-          // Lanjut ke fallback CSS
-        }
-      }
-
-      // Fallback CSS jika CDN Motion tidak tersedia
-      el.style.transitionDelay = `${delaySec}s`;
-      el.classList.add('motion-fallback-visible');
-      setTimeout(() => {
-        el.classList.remove('motion-item', 'motion-fallback-visible');
-        el.style.transitionDelay = '';
-      }, 780 + delaySec * 1000);
-    }
-
-    function bindMotionItems(root = document, immediate = false) {
-      const items = Array.from(root.querySelectorAll('.motion-item'));
-      if (!items.length) return;
-
-      if (prefersReducedMotion) {
-        items.forEach((el) => el.classList.remove('motion-item'));
-        return;
-      }
-
-      if (immediate) {
-        items.forEach((el) => revealElementWithMotion(el));
-        return;
-      }
-
-      if (motionLib && typeof motionLib.inView === 'function') {
-        items.forEach((el) => {
-          if (el.dataset.motionObserved === '1') return;
-          el.dataset.motionObserved = '1';
-          motionLib.inView(
-            el,
-            () => {
-              revealElementWithMotion(el);
-            },
-            { amount: 0.08 }
-          );
-        });
-        return;
-      }
-
-      // Fallback IntersectionObserver bawaan browser
-      if (!fallbackObserver && 'IntersectionObserver' in window) {
-        fallbackObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                revealElementWithMotion(entry.target);
-                fallbackObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
-        );
-      }
-
-      items.forEach((el) => {
-        if (el.dataset.motionObserved === '1') return;
-        el.dataset.motionObserved = '1';
-        if (fallbackObserver) {
-          fallbackObserver.observe(el);
-        } else {
-          el.classList.remove('motion-item');
-        }
-      });
-    }
-
-    async function initMotionEngine() {
-      if (prefersReducedMotion) {
-        bindMotionItems(document);
-        initFallbackScrollProgress();
-        return;
-      }
-
-      try {
-        motionLib = await import('https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm');
-
-        // 1. Scroll-linked Progress Bar menggunakan Motion.scroll
-        const bar = document.getElementById('scrollProgressBar');
-        if (bar && typeof motionLib.scroll === 'function' && typeof motionLib.animate === 'function') {
-          motionLib.scroll(
-            motionLib.animate(bar, { scaleX: [0, 1] }, { ease: 'linear' })
-          );
-        } else {
-          initFallbackScrollProgress();
-        }
-
-        // 2. Parallax halus pada foto profil saat meninggalkan bagian Hero
-        const heroSection = document.getElementById('beranda');
-        const heroPhoto = document.getElementById('heroPhotoParallax');
-        if (heroSection && heroPhoto && window.innerWidth >= 1024 && typeof motionLib.scroll === 'function') {
-          motionLib.scroll(
-            motionLib.animate(heroPhoto, { y: [0, 34] }, { ease: 'linear' }),
-            { target: heroSection, offset: ['start start', 'end start'] }
-          );
-        }
-      } catch (err) {
-        motionLib = null;
-        initFallbackScrollProgress();
-      }
-
-      bindMotionItems(document);
+      window.addEventListener('scroll', updateProgressBarFn, { passive: true });
+      window.addEventListener('resize', updateProgressBarFn, { passive: true });
+      updateProgressBarFn();
     }
 
     /* =========================================================================
@@ -947,7 +815,47 @@
     }
 
     /* =========================================================================
-       4. LATAR BELAKANG INTERACTIVE NETWORK PARTICLES
+       4. ANIMASI SCROLL REVEAL (CSS + INTERSECTION OBSERVER)
+       ========================================================================= */
+    function setupRevealObserver() {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach((el) => {
+          el.classList.remove('reveal', 'reveal-active');
+        });
+        return;
+      }
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.classList.add('is-visible');
+            revealObserver.unobserve(el);
+
+            const delayMs = parseInt(el.dataset.revealDelay || '0', 10);
+            setTimeout(() => {
+              el.classList.remove('reveal', 'reveal-active', 'is-visible');
+              el.style.transitionDelay = '';
+            }, 820 + delayMs);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px'
+      });
+    }
+
+    function observeRevealElements(root = document) {
+      const elements = root.querySelectorAll('.reveal:not(.is-visible)');
+      if (!revealObserver) {
+        elements.forEach((el) => el.classList.remove('reveal', 'reveal-active'));
+        return;
+      }
+      elements.forEach((el) => revealObserver.observe(el));
+    }
+
+    /* =========================================================================
+       5. LATAR BELAKANG INTERACTIVE NETWORK PARTICLES
        ========================================================================= */
     function initBackgroundParticles() {
       const canvas = document.getElementById('bgParticlesCanvas');
@@ -1090,7 +998,7 @@
     }
 
     /* =========================================================================
-       5. EFEK MENGETIK OTOMATIS (TYPING EFFECT)
+       6. EFEK MENGETIK OTOMATIS (TYPING EFFECT)
        ========================================================================= */
     function initTypingEffect() {
       const target = document.getElementById('typingSubtitle');
@@ -1194,9 +1102,9 @@
       const container = document.getElementById('skillsGrid');
       if (!container) return;
       container.innerHTML = SKILLS_GROUPS.map((group, idx) => {
-        const delay = idx * 90;
+        const delay = idx * 100;
         return `
-          <div class="motion-item rounded-2xl p-6 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/30 transition-all flex flex-col gap-4" data-motion-delay="${delay}">
+          <div class="reveal reveal-active rounded-2xl p-6 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/30 transition-all flex flex-col gap-4" data-reveal-delay="${delay}" style="transition-delay: ${delay}ms;">
             <h3 class="text-base sm:text-lg font-bold ${group.accent}">${group.title}</h3>
             <div class="flex flex-wrap gap-2">
               ${group.chips.map((chip) => `
@@ -1235,9 +1143,9 @@
         : PROJECTS.filter((p) => p.category === activeProjectFilter);
 
       gridEl.innerHTML = list.map((p, idx) => {
-        const delay = (idx % 3) * 80;
+        const delay = (idx % 3) * 90;
         return `
-          <article class="motion-item group rounded-2xl p-6 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5" data-motion-delay="${delay}">
+          <article class="reveal reveal-active group rounded-2xl p-6 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5" data-reveal-delay="${delay}" style="transition-delay: ${delay}ms;">
             <div class="space-y-3">
               <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/10 text-sky-300 border border-sky-400/20">
                 ${p.category}
@@ -1255,7 +1163,7 @@
       }).join('');
 
       if (animateNew) {
-        requestAnimationFrame(() => bindMotionItems(gridEl, true));
+        requestAnimationFrame(() => observeRevealElements(gridEl));
       }
     }
 
@@ -1268,9 +1176,9 @@
       const el = document.getElementById('experienceTimeline');
       if (!el) return;
       el.innerHTML = EXPERIENCES.map((exp, idx) => {
-        const delay = idx * 85;
+        const delay = idx * 90;
         return `
-          <div class="motion-item relative pl-12 sm:pl-16" data-motion-delay="${delay}">
+          <div class="reveal reveal-active relative pl-12 sm:pl-16" data-reveal-delay="${delay}" style="transition-delay: ${delay}ms;">
             <div class="absolute left-2 sm:left-4 top-6 w-4 h-4 rounded-full bg-[#060b16] border-4 border-sky-400 shadow-md shadow-sky-500/40"></div>
             <div class="rounded-2xl p-5 sm:p-6 bg-[#0f172a]/90 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/40 transition-all">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -1311,15 +1219,16 @@
         : CERTIFICATES.filter((c) => c.category === activeCertFilter);
 
       gridEl.innerHTML = filteredCerts.map((cert, idx) => {
-        const delay = (idx % 3) * 80;
+        const delay = (idx % 3) * 90;
         return `
           <article
             onclick="openCertModal(${idx})"
             tabindex="0"
             role="button"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCertModal(${idx});}"
-            class="motion-item group cursor-pointer rounded-[16px] overflow-hidden bg-[#0b1120]/95 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/50 hover:-translate-y-1 transition-all duration-300 flex flex-col shadow-lg shadow-black/30"
-            data-motion-delay="${delay}"
+            class="reveal reveal-active group cursor-pointer rounded-[16px] overflow-hidden bg-[#0b1120]/95 backdrop-blur-sm border border-white/[0.08] hover:border-sky-400/50 hover:-translate-y-1 transition-all duration-300 flex flex-col shadow-lg shadow-black/30"
+            data-reveal-delay="${delay}"
+            style="transition-delay: ${delay}ms;"
           >
             <div class="h-1 w-full" style="background-color: ${cert.color};"></div>
 
@@ -1381,7 +1290,7 @@
       }).join('');
 
       if (animateNew) {
-        requestAnimationFrame(() => bindMotionItems(gridEl, true));
+        requestAnimationFrame(() => observeRevealElements(gridEl));
       }
     }
 
@@ -1431,20 +1340,10 @@
       activeCertIndex = index;
       renderCertModalBody();
       const modal = document.getElementById('certModal');
-      const card = document.getElementById('certModalCard');
-
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
       if (lenisInstance) lenisInstance.stop();
-
-      if (!prefersReducedMotion && motionLib && typeof motionLib.animate === 'function' && card) {
-        motionLib.animate(
-          card,
-          { opacity: [0, 1], scale: [0.95, 1], y: [18, 0] },
-          { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
-        );
-      }
     }
 
     function closeCertModal() {
@@ -1527,6 +1426,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initLenis();
+      initScrollProgressBar();
       initBackgroundParticles();
       initProfilePhotoFallback();
       initTypingEffect();
@@ -1537,7 +1437,11 @@
       initNavigation();
       initScrollSpy();
       initModalEvents();
-      initMotionEngine();
+
+      setupRevealObserver();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => observeRevealElements());
+      });
     });
   </script>
 </body>
