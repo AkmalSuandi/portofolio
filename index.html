@@ -95,9 +95,6 @@
 </head>
 <body class="font-sans antialiased bg-[#060b16] text-slate-100 overflow-x-hidden selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Garis Scroll Progress -->
-  <div id="scrollProgressBar" class="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 origin-left z-50 pointer-events-none" style="transform: scaleX(0);" aria-hidden="true"></div>
-
   <!-- Latar Cahaya Ambien & Partikel Jaringan Interaktif -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="absolute -top-40 -left-32 w-[28rem] h-[28rem] rounded-full bg-sky-500/10 blur-3xl"></div>
@@ -700,7 +697,6 @@
     let lenisInstance = null;
     let revealObserver = null;
     let updateScrollSpyFn = null;
-    let updateProgressBarFn = null;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -719,7 +715,6 @@
 
       lenisInstance.on('scroll', () => {
         if (updateScrollSpyFn) updateScrollSpyFn();
-        if (updateProgressBarFn) updateProgressBarFn();
       });
 
       function raf(time) {
@@ -738,25 +733,7 @@
     }
 
     /* =========================================================================
-       2. SCROLL PROGRESS BAR (SINKRON DENGAN LENIS)
-       ========================================================================= */
-    function initScrollProgressBar() {
-      const bar = document.getElementById('scrollProgressBar');
-      if (!bar) return;
-
-      updateProgressBarFn = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-        bar.style.transform = `scaleX(${progress})`;
-      };
-
-      window.addEventListener('scroll', updateProgressBarFn, { passive: true });
-      window.addEventListener('resize', updateProgressBarFn, { passive: true });
-      updateProgressBarFn();
-    }
-
-    /* =========================================================================
-       3. ACTIVE NAVBAR (SCROLL SPY)
+       2. ACTIVE NAVBAR (SCROLL SPY)
        ========================================================================= */
     function setActiveNavLink(sectionSelector) {
       document.querySelectorAll('[data-spy-link]').forEach((link) => {
@@ -815,7 +792,7 @@
     }
 
     /* =========================================================================
-       4. ANIMASI SCROLL REVEAL (CSS + INTERSECTION OBSERVER)
+       3. ANIMASI SCROLL REVEAL (CSS + INTERSECTION OBSERVER)
        ========================================================================= */
     function setupRevealObserver() {
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -855,7 +832,7 @@
     }
 
     /* =========================================================================
-       5. LATAR BELAKANG INTERACTIVE NETWORK PARTICLES
+       4. LATAR BELAKANG INTERACTIVE NETWORK PARTICLES
        ========================================================================= */
     function initBackgroundParticles() {
       const canvas = document.getElementById('bgParticlesCanvas');
@@ -998,7 +975,7 @@
     }
 
     /* =========================================================================
-       6. EFEK MENGETIK OTOMATIS (TYPING EFFECT)
+       5. EFEK MENGETIK OTOMATIS (TYPING EFFECT)
        ========================================================================= */
     function initTypingEffect() {
       const target = document.getElementById('typingSubtitle');
@@ -1426,7 +1403,6 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initLenis();
-      initScrollProgressBar();
       initBackgroundParticles();
       initProfilePhotoFallback();
       initTypingEffect();
