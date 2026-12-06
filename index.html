@@ -43,6 +43,16 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Kursor Efek Mengetik */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      animation: cursorBlink 0.9s infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal {
         opacity: 1;
@@ -50,6 +60,9 @@
       }
       .reveal-active {
         transition: none !important;
+      }
+      .typing-cursor {
+        display: none;
       }
     }
   </style>
@@ -130,8 +143,8 @@
               Ridwan Akmal
               <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">Suandi</span>
             </h1>
-            <p class="text-base sm:text-lg font-semibold text-sky-300">
-              Software Engineer &amp; AI/Data Engineer
+            <p class="text-base sm:text-lg font-semibold text-sky-300 min-h-[1.75rem] sm:min-h-[2rem] flex items-center" aria-live="polite">
+              <span id="typingSubtitle">Software Engineer &amp; AI/Data Engineer</span><span id="typingCursor" class="typing-cursor inline-block w-[2px] h-[1.15em] bg-cyan-300 ml-1 rounded-full" aria-hidden="true"></span>
             </p>
             <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
               Mahasiswa S1 <strong class="text-slate-200 font-semibold">Mekatronika &amp; Kecerdasan Buatan (MKB)</strong> — <strong class="text-slate-200 font-semibold">Universitas Pendidikan Indonesia (UPI) Purwakarta</strong>. Berfokus pada pengembangan perangkat lunak, analisis data, sistem IoT berbasis ESP32, dan robotika otonom.
@@ -404,6 +417,11 @@
   <script>
     const PORTFOLIO_CONFIG = {
       profilePhotoUrl: "https://akmalsuandi.github.io/portofolio/WhatsApp%20Image%202026-12-06%20at%2015.22.12.jpeg",
+      typingSubtitles: [
+        "Software Engineer & AI/Data Engineer",
+        "IoT & Robotics Developer",
+        "Mekatronika & Kecerdasan Buatan"
+      ],
       certificateUrls: {
         "cert-huawei": "https://akmalsuandi.github.io/portofolio/Sertifikat_Huawei_page-0001.jpg",
         "cert-udemy": "https://akmalsuandi.github.io/portofolio/Sertifikat%20Bahasa%20C_page-0001.jpg",
@@ -652,6 +670,55 @@
     let revealObserver = null;
 
     /* =========================================================================
+       ENGINE EFEK MENGETIK OTOMATIS (TYPING EFFECT)
+       ========================================================================= */
+    function initTypingEffect() {
+      const target = document.getElementById('typingSubtitle');
+      const phrases = PORTFOLIO_CONFIG.typingSubtitles || [];
+      if (!target || !phrases.length) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        target.textContent = phrases[0];
+        return;
+      }
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      target.textContent = '';
+
+      function tick() {
+        const current = phrases[phraseIndex];
+
+        if (!isDeleting) {
+          charIndex++;
+          target.textContent = current.slice(0, charIndex);
+
+          if (charIndex === current.length) {
+            isDeleting = true;
+            setTimeout(tick, 2200);
+            return;
+          }
+          setTimeout(tick, 65);
+        } else {
+          charIndex--;
+          target.textContent = current.slice(0, charIndex);
+
+          if (charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            setTimeout(tick, 400);
+            return;
+          }
+          setTimeout(tick, 35);
+        }
+      }
+
+      setTimeout(tick, 350);
+    }
+
+    /* =========================================================================
        ENGINE ANIMASI SCROLL REVEAL
        ========================================================================= */
     function setupRevealObserver() {
@@ -669,7 +736,6 @@
             el.classList.add('is-visible');
             revealObserver.unobserve(el);
 
-            // Setelah selesai meluncur, lepaskan kelas reveal agar efek hover tetap responsif
             const delayMs = parseInt(el.dataset.revealDelay || '0', 10);
             setTimeout(() => {
               el.classList.remove('reveal', 'reveal-active', 'is-visible');
@@ -1064,6 +1130,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initProfilePhotoFallback();
+      initTypingEffect();
       renderSkills();
       renderProjects(false);
       renderExperiences();
